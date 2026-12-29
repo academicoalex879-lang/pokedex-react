@@ -1,0 +1,274 @@
+
+/* =========================================
+   1. CONFIGURAÇÕES GERAIS E IMAGEM DE FUNDO
+   ========================================= */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-image: 
+    linear-gradient(rgba(9, 11, 22, 0.58), rgba(9, 11, 22, 0.72)),
+    url("https://i.pinimg.com/1200x/1c/8b/d0/1c8bd0d731e6a6832e1392ffe9fa6776.jpg") !important;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  background-color: #090b16;
+  color: #f1f5f9;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  margin: 0;
+}
+
+
+#root {
+  min-height: 100vh;
+}
+
+/* =========================================
+   2. CONTAINER E CABEÇALHO
+   ========================================= */
+.container {
+  width: min(1100px, 92%);
+  margin: 0 auto;
+  padding: 36px 0 60px;
+}
+
+.cabecalho {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.cabecalho h1 {
+  color: #a855f7;
+  font-size: 2.8rem;
+  margin-bottom: 8px;
+  text-shadow: 0 0 15px #a855f780;
+}
+
+.cabecalho p {
+  color: #cbd5e1;
+}
+
+/* =========================================
+   3. TODOS OS BOXES TRANSPARENTES (BUSCA E CARDS)
+   ========================================= */
+.busca,
+.card {
+  background: rgba(17, 24, 39, 0.35); /* Fundo bem transparente */
+  backdrop-filter: blur(8px);          /* Efeito vidro fosco para manter leitura */
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(168, 85, 247, 0.35);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+}
+
+.busca {
+  border-radius: 16px;
+  padding: 22px;
+  margin-bottom: 28px;
+}
+
+.busca label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 12px;
+  color: #c4b5fd;
+}
+
+.controles {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* =========================================
+   4. TODOS OS CAMPOS DE TEXTO TRANSPARENTES
+   ========================================= */
+input,
+textarea {
+  background: rgba(9, 14, 28, 0.35);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: #f8fafc;
+  border: 1px solid rgba(168, 85, 247, 0.4);
+  border-radius: 9px;
+  font-family: Arial, sans-serif;
+  outline: none;
+  transition: 0.3s;
+}
+
+input:focus,
+textarea:focus {
+  background: rgba(9, 14, 28, 0.7);
+  border-color: #a855f7;
+  box-shadow: 0 0 10px #a855f755;
+}
+
+.controles input {
+  flex: 1 1 230px;
+  min-width: 0;
+  padding: 13px;
+}
+
+.card label {
+  display: block;
+  margin: 12px 0;
+  color: #c4b5fd;
+  font-weight: bold;
+  text-align: left;
+}
+
+.card input,
+.card textarea {
+  display: block;
+  width: 100%;
+  margin-top: 7px;
+  padding: 11px;
+}
+
+.card textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+/* =========================================
+   5. GRADE E DETALHES DOS CARDS
+   ========================================= */
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  border-radius: 18px;
+  padding: 22px;
+  text-align: center;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: #a855f7;
+  box-shadow: 0 0 20px #a855f750;
+}
+
+.card img {
+  display: block;
+  width: 150px;
+  height: 150px;
+  object-fit: contain;
+  margin: 0 auto 10px;
+  filter: drop-shadow(0 0 10px #38bdf855);
+  transition: 0.3s;
+}
+
+.card:hover img {
+  transform: scale(1.08);
+}
+
+.card h2 {
+  margin: 8px 0;
+  text-transform: capitalize;
+  color: #c4b5fd;
+}
+
+.card p {
+  margin: 7px 0;
+  color: #e2e8f0;
+}
+
+.sem-imagem {
+  padding: 50px 0;
+  color: #94a3b8;
+}
+
+.aviso {
+  text-align: center;
+  color: #cbd5e1;
+}
+
+.erro {
+  color: #fb7185;
+  font-weight: bold;
+}
+
+/* =========================================
+   6. TODOS OS BOTÕES TRANSPARENTES E PADRONIZADOS
+   ========================================= */
+button {
+  background: rgba(124, 58, 237, 0.3);
+  border: 1px solid rgba(168, 85, 247, 0.65);
+  border-radius: 9px;
+  padding: 10px 16px;
+  color: #f8fafc;
+  font-weight: bold;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: all 0.25s ease;
+}
+
+button:hover:not(:disabled) {
+  background: rgba(147, 51, 234, 0.65);
+  border-color: #c084fc;
+  transform: translateY(-2px);
+  box-shadow: 0 0 14px rgba(168, 85, 247, 0.55);
+}
+
+button:disabled {
+  background: rgba(51, 65, 85, 0.25);
+  border-color: rgba(100, 116, 139, 0.3);
+  color: #94a3b8;
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.card button {
+  margin: 5px;
+}
+
+.controles .secundario {
+  background: rgba(14, 116, 144, 0.3);
+  border-color: rgba(56, 189, 248, 0.6);
+}
+
+.controles .secundario:hover:not(:disabled) {
+  background: rgba(8, 145, 178, 0.65);
+  border-color: #09151a;
+}
+
+.paginacao {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.paginacao span {
+  color: #c4b5fd;
+  font-weight: bold;
+}
+
+/* =========================================
+   7. RESPONSIVIDADE
+   ========================================= */
+@media (max-width: 600px) {
+  .container {
+    padding-top: 24px;
+  }
+
+  .cabecalho h1 {
+    font-size: 2rem;
+  }
+
+  .controles {
+    flex-direction: column;
+  }
+
+  .controles button {
+    width: 100%;
+  }
+}
